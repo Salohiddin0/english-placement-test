@@ -1,0 +1,192 @@
+-- Seed sample questions for testing (you can run this after setting up the schema)
+-- Get level IDs first and insert sample questions
+
+DO $$
+DECLARE
+    elementary_id UUID;
+    pre_intermediate_id UUID;
+    intermediate_id UUID;
+    upper_intermediate_id UUID;
+    advanced_id UUID;
+BEGIN
+    SELECT id INTO elementary_id FROM levels WHERE name = 'Elementary';
+    SELECT id INTO pre_intermediate_id FROM levels WHERE name = 'Pre-Intermediate';
+    SELECT id INTO intermediate_id FROM levels WHERE name = 'Intermediate';
+    SELECT id INTO upper_intermediate_id FROM levels WHERE name = 'Upper-Intermediate';
+    SELECT id INTO advanced_id FROM levels WHERE name = 'Advanced';
+
+    -- Elementary Questions (30+)
+    INSERT INTO questions (level_id, question, option_a, option_b, option_c, option_d, correct_option) VALUES
+    (elementary_id, 'What ___ your name?', 'is', 'are', 'am', 'be', 'a'),
+    (elementary_id, 'She ___ a student.', 'is', 'are', 'am', 'be', 'a'),
+    (elementary_id, 'I ___ from Uzbekistan.', 'is', 'are', 'am', 'be', 'c'),
+    (elementary_id, '___ you like coffee?', 'Does', 'Do', 'Is', 'Are', 'b'),
+    (elementary_id, 'He ___ to school every day.', 'go', 'goes', 'going', 'went', 'b'),
+    (elementary_id, 'This is ___ apple.', 'a', 'an', 'the', 'some', 'b'),
+    (elementary_id, 'They ___ playing football.', 'is', 'are', 'am', 'be', 'b'),
+    (elementary_id, 'I have ___ books.', 'a', 'an', 'some', 'any', 'c'),
+    (elementary_id, 'What time ___ it?', 'is', 'are', 'am', 'be', 'a'),
+    (elementary_id, 'She ___ not like tea.', 'do', 'does', 'is', 'are', 'b'),
+    (elementary_id, '___ is your teacher?', 'What', 'Who', 'Where', 'When', 'b'),
+    (elementary_id, 'The book is ___ the table.', 'in', 'on', 'at', 'to', 'b'),
+    (elementary_id, 'I ___ a car.', 'has', 'have', 'having', 'had', 'b'),
+    (elementary_id, 'How ___ are you?', 'much', 'many', 'old', 'long', 'c'),
+    (elementary_id, 'Can you ___ English?', 'speak', 'speaks', 'speaking', 'spoke', 'a'),
+    (elementary_id, '___ are you from?', 'What', 'Who', 'Where', 'When', 'c'),
+    (elementary_id, 'I ___ breakfast at 7 AM.', 'has', 'have', 'having', 'had', 'b'),
+    (elementary_id, 'There ___ a cat in the garden.', 'is', 'are', 'am', 'be', 'a'),
+    (elementary_id, 'We ___ students.', 'is', 'are', 'am', 'be', 'b'),
+    (elementary_id, 'He ___ TV every evening.', 'watch', 'watches', 'watching', 'watched', 'b'),
+    (elementary_id, '___ your bag?', 'This is', 'Is this', 'This are', 'Are this', 'b'),
+    (elementary_id, 'My sister ___ in London.', 'live', 'lives', 'living', 'lived', 'b'),
+    (elementary_id, 'I ___ like pizza.', 'do not', 'does not', 'am not', 'is not', 'a'),
+    (elementary_id, 'How ___ brothers do you have?', 'much', 'many', 'lot', 'any', 'b'),
+    (elementary_id, 'The children ___ in the park.', 'is', 'are', 'am', 'be', 'b'),
+    (elementary_id, 'I go to school ___ bus.', 'in', 'on', 'by', 'with', 'c'),
+    (elementary_id, '___ you hungry?', 'Is', 'Are', 'Am', 'Do', 'b'),
+    (elementary_id, 'She ___ beautiful eyes.', 'has', 'have', 'is', 'are', 'a'),
+    (elementary_id, 'My birthday is ___ May.', 'in', 'on', 'at', 'to', 'a'),
+    (elementary_id, 'I ___ to music every day.', 'listen', 'listens', 'listening', 'listened', 'a'),
+    (elementary_id, 'What ___ your favorite color?', 'is', 'are', 'am', 'be', 'a'),
+    (elementary_id, 'There ___ many people here.', 'is', 'are', 'am', 'be', 'b');
+
+    -- Pre-Intermediate Questions (30+)
+    INSERT INTO questions (level_id, question, option_a, option_b, option_c, option_d, correct_option) VALUES
+    (pre_intermediate_id, 'I ___ my homework when you called.', 'did', 'was doing', 'have done', 'do', 'b'),
+    (pre_intermediate_id, 'She has ___ to Paris twice.', 'be', 'been', 'being', 'was', 'b'),
+    (pre_intermediate_id, 'If it rains, we ___ stay at home.', 'will', 'would', 'can', 'could', 'a'),
+    (pre_intermediate_id, 'He is ___ than his brother.', 'tall', 'taller', 'tallest', 'more tall', 'b'),
+    (pre_intermediate_id, 'I have lived here ___ 2010.', 'for', 'since', 'from', 'at', 'b'),
+    (pre_intermediate_id, 'You ___ smoke here.', 'must', 'must not', 'can', 'should', 'b'),
+    (pre_intermediate_id, 'She ___ English for five years.', 'studies', 'is studying', 'has studied', 'studied', 'c'),
+    (pre_intermediate_id, 'The movie was ___ boring.', 'very', 'much', 'many', 'lot', 'a'),
+    (pre_intermediate_id, 'I ___ go to the party yesterday.', 'did not', 'was not', 'have not', 'am not', 'a'),
+    (pre_intermediate_id, 'He asked me where I ___.', 'live', 'lived', 'living', 'lives', 'b'),
+    (pre_intermediate_id, 'This is the ___ book I have ever read.', 'good', 'better', 'best', 'well', 'c'),
+    (pre_intermediate_id, 'I wish I ___ more money.', 'have', 'had', 'has', 'having', 'b'),
+    (pre_intermediate_id, 'She ___ tennis every Sunday.', 'play', 'plays', 'is playing', 'played', 'b'),
+    (pre_intermediate_id, 'We ___ finish this project by tomorrow.', 'have to', 'must to', 'should to', 'need', 'a'),
+    (pre_intermediate_id, 'The letter ___ yesterday.', 'was sent', 'sent', 'is sent', 'sends', 'a'),
+    (pre_intermediate_id, 'I am looking forward ___ you.', 'to see', 'seeing', 'to seeing', 'see', 'c'),
+    (pre_intermediate_id, 'He ___ here since Monday.', 'is', 'was', 'has been', 'had been', 'c'),
+    (pre_intermediate_id, '___ you ever been to Japan?', 'Did', 'Have', 'Were', 'Are', 'b'),
+    (pre_intermediate_id, 'I ___ cook when I was young.', 'can', 'could', 'was able', 'able', 'b'),
+    (pre_intermediate_id, 'She is ___ student in the class.', 'clever', 'cleverer', 'cleverest', 'the cleverest', 'd'),
+    (pre_intermediate_id, 'He told me that he ___ busy.', 'is', 'was', 'be', 'been', 'b'),
+    (pre_intermediate_id, 'I ___ my keys. Can you help me find them?', 'lose', 'lost', 'have lost', 'am losing', 'c'),
+    (pre_intermediate_id, 'By the time I arrived, he ___.', 'left', 'has left', 'had left', 'leaves', 'c'),
+    (pre_intermediate_id, 'She is good ___ playing piano.', 'in', 'at', 'on', 'for', 'b'),
+    (pre_intermediate_id, 'We ___ to the beach if the weather is nice.', 'go', 'will go', 'went', 'going', 'b'),
+    (pre_intermediate_id, 'I need ___ more information.', 'a', 'an', 'some', 'any', 'c'),
+    (pre_intermediate_id, 'He works ___ than me.', 'hard', 'harder', 'hardest', 'more hard', 'b'),
+    (pre_intermediate_id, 'The house ___ in 1990.', 'built', 'was built', 'is built', 'builds', 'b'),
+    (pre_intermediate_id, 'I ___ rather stay at home tonight.', 'will', 'would', 'should', 'could', 'b'),
+    (pre_intermediate_id, 'She ___ to call me back.', 'promises', 'promised', 'promising', 'promise', 'b'),
+    (pre_intermediate_id, 'What ___ you do if you won the lottery?', 'will', 'would', 'do', 'did', 'b'),
+    (pre_intermediate_id, 'I am used to ___ early.', 'wake', 'waking', 'woke', 'woken', 'b');
+
+    -- Intermediate Questions (30+)
+    INSERT INTO questions (level_id, question, option_a, option_b, option_c, option_d, correct_option) VALUES
+    (intermediate_id, 'By next year, I ___ here for ten years.', 'will work', 'will have worked', 'am working', 'work', 'b'),
+    (intermediate_id, 'She denied ___ the money.', 'to take', 'taking', 'take', 'taken', 'b'),
+    (intermediate_id, 'I wish I ___ come to the party.', 'can', 'could', 'will', 'may', 'b'),
+    (intermediate_id, 'The report ___ by Friday.', 'must finish', 'must be finished', 'must finishing', 'must to finish', 'b'),
+    (intermediate_id, 'He suggested ___ a movie.', 'to watch', 'watching', 'watch', 'watched', 'b'),
+    (intermediate_id, '___ the rain, we went for a walk.', 'Despite', 'Although', 'However', 'Because', 'a'),
+    (intermediate_id, 'If I had known, I ___ you.', 'will tell', 'would tell', 'would have told', 'told', 'c'),
+    (intermediate_id, 'The more you practice, ___ you become.', 'better', 'the better', 'best', 'the best', 'b'),
+    (intermediate_id, 'She is believed ___ very intelligent.', 'being', 'to be', 'be', 'been', 'b'),
+    (intermediate_id, 'I ___ have seen him somewhere before.', 'can', 'may', 'must', 'should', 'c'),
+    (intermediate_id, 'Not only ___ late, but she also forgot the documents.', 'she was', 'was she', 'she is', 'is she', 'b'),
+    (intermediate_id, '___ I known the answer, I would have told you.', 'If', 'Had', 'Have', 'Would', 'b'),
+    (intermediate_id, 'The book, ___ I bought yesterday, is very interesting.', 'that', 'which', 'who', 'whom', 'b'),
+    (intermediate_id, 'He regretted ___ her the truth.', 'not telling', 'not to tell', 'to not tell', 'not tell', 'a'),
+    (intermediate_id, 'By the time we arrive, the show ___.', 'will start', 'starts', 'will have started', 'started', 'c'),
+    (intermediate_id, 'She ___ working on the project all day.', 'is', 'has been', 'was', 'had', 'b'),
+    (intermediate_id, 'I would rather you ___ smoke here.', 'do not', 'did not', 'will not', 'have not', 'b'),
+    (intermediate_id, 'The suspect is thought ___ the country.', 'to leave', 'to have left', 'leaving', 'left', 'b'),
+    (intermediate_id, 'It is high time we ___ this problem.', 'solve', 'solved', 'solving', 'to solve', 'b'),
+    (intermediate_id, '___ happens, I will support you.', 'Whatever', 'Whoever', 'Wherever', 'Whenever', 'a'),
+    (intermediate_id, 'She could not help ___ when she heard the joke.', 'laugh', 'laughing', 'to laugh', 'laughed', 'b'),
+    (intermediate_id, 'The meeting ___ for three hours when the fire alarm rang.', 'lasted', 'had been lasting', 'was lasting', 'has lasted', 'b'),
+    (intermediate_id, 'I am having my car ___ tomorrow.', 'repair', 'repaired', 'repairing', 'to repair', 'b'),
+    (intermediate_id, 'She speaks ___ good English ___ French.', 'both...and', 'either...or', 'neither...nor', 'not only...but also', 'a'),
+    (intermediate_id, 'No sooner ___ the door than the phone rang.', 'I had opened', 'had I opened', 'I opened', 'did I open', 'b'),
+    (intermediate_id, 'You ___ apologize. It was not your fault.', 'must not', 'do not have to', 'should not', 'cannot', 'b'),
+    (intermediate_id, 'The manager insisted ___ seeing the report.', 'on', 'in', 'at', 'for', 'a'),
+    (intermediate_id, 'Little ___ that he would become famous.', 'he knew', 'did he know', 'he did know', 'knew he', 'b'),
+    (intermediate_id, '___ she study harder, she would pass the exam.', 'If', 'Were', 'Should', 'Unless', 'c'),
+    (intermediate_id, 'The film was so boring that I ___ fell asleep.', 'nearly', 'hardly', 'rarely', 'seldom', 'a'),
+    (intermediate_id, 'He is ___ clever a student that everyone admires him.', 'so', 'such', 'very', 'too', 'b'),
+    (intermediate_id, 'I cannot stand people ___ talk loudly in public.', 'which', 'who', 'whom', 'whose', 'b');
+
+    -- Upper-Intermediate Questions (30+)
+    INSERT INTO questions (level_id, question, option_a, option_b, option_c, option_d, correct_option) VALUES
+    (upper_intermediate_id, 'Hardly ___ when the storm began.', 'we had left', 'had we left', 'we left', 'did we leave', 'b'),
+    (upper_intermediate_id, 'The proposal ___ unanimously at the meeting.', 'rejected', 'was rejected', 'rejecting', 'has rejected', 'b'),
+    (upper_intermediate_id, 'She ___ apologize for her behavior.', 'ought to', 'ought', 'should to', 'must to', 'a'),
+    (upper_intermediate_id, '___ it not been for your help, I would have failed.', 'If', 'Had', 'Were', 'Should', 'b'),
+    (upper_intermediate_id, 'The phenomenon ___ extensive research in recent years.', 'has been subject to', 'subjected to', 'is subjected', 'was subject', 'a'),
+    (upper_intermediate_id, 'Not until much later ___ the truth.', 'I discovered', 'did I discover', 'I did discover', 'discovered I', 'b'),
+    (upper_intermediate_id, '___ his illness, he managed to complete the project.', 'Despite', 'In spite', 'Although', 'However', 'a'),
+    (upper_intermediate_id, 'The results were ___ than we had anticipated.', 'far more encouraging', 'much encouraging', 'more far encouraging', 'encouraging far', 'a'),
+    (upper_intermediate_id, 'By the end of this month, she ___ her dissertation.', 'will complete', 'will have completed', 'completes', 'completed', 'b'),
+    (upper_intermediate_id, 'It is imperative that he ___ on time.', 'arrives', 'arrive', 'arrived', 'arriving', 'b'),
+    (upper_intermediate_id, 'The evidence suggests that the suspect ___ at the scene.', 'may have been', 'might be', 'can be', 'would be', 'a'),
+    (upper_intermediate_id, '___ be the consequences, I stand by my decision.', 'Whatever', 'However', 'Whoever', 'Whichever', 'a'),
+    (upper_intermediate_id, 'She resented ___ treated so unfairly.', 'to be', 'being', 'been', 'be', 'b'),
+    (upper_intermediate_id, 'The article, ___ main argument is flawed, needs revision.', 'which', 'whose', 'that', 'what', 'b'),
+    (upper_intermediate_id, 'Only after considerable deliberation ___ reach a decision.', 'we could', 'could we', 'we can', 'can we', 'b'),
+    (upper_intermediate_id, 'The theory ___ for several decades before being disproved.', 'had been accepted', 'was accepted', 'accepted', 'has been accepted', 'a'),
+    (upper_intermediate_id, '___ the circumstances, we had no choice but to comply.', 'Given', 'Giving', 'Give', 'Gave', 'a'),
+    (upper_intermediate_id, 'The CEO, along with his advisors, ___ attending the conference.', 'is', 'are', 'were', 'be', 'a'),
+    (upper_intermediate_id, 'I would sooner ___ than betray my principles.', 'to die', 'dying', 'die', 'died', 'c'),
+    (upper_intermediate_id, 'The more complex the problem, ___ to solve.', 'more difficult it is', 'the more difficult it is', 'it is more difficult', 'difficult it is more', 'b'),
+    (upper_intermediate_id, 'She spoke ___ nobody could understand her.', 'so quickly that', 'such quickly that', 'so quick that', 'such quick that', 'a'),
+    (upper_intermediate_id, 'Were I in your position, I ___ differently.', 'will act', 'would act', 'acted', 'act', 'b'),
+    (upper_intermediate_id, 'The committee ___ their decision by next week.', 'will have announced', 'will announce', 'announces', 'announced', 'a'),
+    (upper_intermediate_id, 'His contribution to the project cannot ___.', 'be underestimated', 'underestimate', 'be underestimating', 'underestimated', 'a'),
+    (upper_intermediate_id, '___ you should fail, do not give up.', 'If', 'Should', 'Were', 'Had', 'b'),
+    (upper_intermediate_id, 'The findings ___ with previous research on the topic.', 'are consistent', 'consistent', 'being consistent', 'is consistent', 'a'),
+    (upper_intermediate_id, 'It is essential that every participant ___ informed of the changes.', 'is', 'be', 'being', 'was', 'b'),
+    (upper_intermediate_id, 'Seldom ___ such a remarkable performance.', 'have I witnessed', 'I have witnessed', 'I witnessed', 'did I witnessed', 'a'),
+    (upper_intermediate_id, 'The policy ___ into effect next month.', 'will come', 'comes', 'coming', 'came', 'a'),
+    (upper_intermediate_id, 'He denied ___ involved in the incident.', 'to be', 'being', 'be', 'been', 'b'),
+    (upper_intermediate_id, 'The situation demands that immediate action ___.', 'is taken', 'be taken', 'takes', 'taken', 'b'),
+    (upper_intermediate_id, 'Under no circumstances ___ this information.', 'you should reveal', 'should you reveal', 'you reveal', 'reveal you', 'b');
+
+    -- Advanced Questions (30+)
+    INSERT INTO questions (level_id, question, option_a, option_b, option_c, option_d, correct_option) VALUES
+    (advanced_id, 'The hypothesis, ___ merit has been questioned, warrants further investigation.', 'which', 'whose', 'that', 'of which', 'b'),
+    (advanced_id, '___ the implications of this decision cannot be overstated.', 'That', 'Which', 'What', 'Whether', 'a'),
+    (advanced_id, 'The phenomenon ___ scrutiny by scholars across multiple disciplines.', 'has come under', 'came under', 'coming under', 'comes under', 'a'),
+    (advanced_id, 'Not since the Industrial Revolution ___ such rapid technological change.', 'the world has seen', 'has the world seen', 'the world saw', 'saw the world', 'b'),
+    (advanced_id, 'The nuances of the argument ___ upon closer examination.', 'reveal themselves', 'reveals themselves', 'is revealed', 'revealing', 'a'),
+    (advanced_id, '___ the gravity of the situation, the response was remarkably measured.', 'Notwithstanding', 'Despite of', 'In spite', 'However', 'a'),
+    (advanced_id, 'The correlation between the variables ___ to be statistically significant.', 'was found', 'found', 'finding', 'has found', 'a'),
+    (advanced_id, 'It behoves us ___ the potential ramifications carefully.', 'to consider', 'consider', 'considering', 'considered', 'a'),
+    (advanced_id, 'The premise upon which the argument ___ is fundamentally flawed.', 'rests', 'rest', 'resting', 'rested', 'a'),
+    (advanced_id, '___ might be expected, the results corroborated the initial hypothesis.', 'As', 'What', 'Which', 'That', 'a'),
+    (advanced_id, 'The intricacies of the matter ___ far beyond the scope of this inquiry.', 'extend', 'extends', 'extending', 'extended', 'a'),
+    (advanced_id, 'Were the circumstances ___ different, the outcome might have varied.', 'to be', 'being', 'been', 'be', 'a'),
+    (advanced_id, 'The paradigm shift ___ our understanding of the phenomenon.', 'has fundamentally altered', 'fundamentally altered', 'altering fundamentally', 'fundamental alters', 'a'),
+    (advanced_id, 'Scarcely ___ the magnitude of what we were undertaking.', 'did we comprehend', 'we comprehended', 'we did comprehend', 'comprehended we', 'a'),
+    (advanced_id, 'The theorem ___ for centuries before being conclusively proved.', 'had remained unproven', 'remained unproven', 'has remained unproven', 'was remaining unproven', 'a'),
+    (advanced_id, '___ his considerable expertise, he approached the problem with humility.', 'For all', 'Despite of', 'In spite', 'However', 'a'),
+    (advanced_id, 'The phenomenon ___ to rigorous empirical analysis.', 'lends itself', 'lends', 'lending itself', 'lent itself', 'a'),
+    (advanced_id, 'It is incumbent upon researchers ___ the highest ethical standards.', 'to uphold', 'upholding', 'uphold', 'upheld', 'a'),
+    (advanced_id, 'The discourse ___ increasingly polarized in recent years.', 'has become', 'became', 'becoming', 'is become', 'a'),
+    (advanced_id, '___ the complexity of the issue, a multifaceted approach is required.', 'Given', 'Giving', 'Give', 'Gave', 'a'),
+    (advanced_id, 'The implications of this finding ___ far-reaching and profound.', 'are', 'is', 'being', 'were', 'a'),
+    (advanced_id, 'Never before ___ such a comprehensive analysis been undertaken.', 'has', 'have', 'had', 'having', 'a'),
+    (advanced_id, 'The methodology ___ the basis for subsequent research in the field.', 'laid', 'lied', 'lay', 'lain', 'a'),
+    (advanced_id, '___ circumstances warrant, exceptions may be granted.', 'Should', 'If', 'Were', 'Had', 'a'),
+    (advanced_id, 'The scholar ___ contributions to the field are widely recognized.', 'who', 'whose', 'whom', 'which', 'b'),
+    (advanced_id, 'The argument ___ upon a fundamental misunderstanding of the evidence.', 'predicated', 'is predicated', 'predicating', 'has predicated', 'b'),
+    (advanced_id, 'Rarely ___ such a convergence of factors been observed.', 'has', 'have', 'had', 'having', 'a'),
+    (advanced_id, 'The phenomenon ___ considerable attention from policymakers.', 'has garnered', 'garnered', 'garnering', 'garners', 'a'),
+    (advanced_id, 'It is of paramount importance that the integrity of the process ___.', 'is maintained', 'be maintained', 'maintains', 'maintained', 'b'),
+    (advanced_id, '___ notwithstanding, the proposal merits serious consideration.', 'These reservations', 'This reservations', 'That reservations', 'Those reservation', 'a'),
+    (advanced_id, 'The analysis ___ light on previously unexplored aspects of the topic.', 'sheds', 'shed', 'shedding', 'has shedded', 'a'),
+    (advanced_id, 'Insofar as the evidence ___, the hypothesis appears valid.', 'suggests', 'suggest', 'suggesting', 'suggested', 'a');
+END $$;
